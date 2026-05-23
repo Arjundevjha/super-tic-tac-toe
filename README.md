@@ -1,16 +1,56 @@
-# React + Vite
+# Super Tic Tac Toe
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An expanded take on the classic game. Nine tic-tac-toe boards are arranged in a 3×3 meta-board; the position of each move determines which board the opponent must play in next.
 
-Currently, two official plugins are available:
+## How to play
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+1. **X goes first** and may click any empty cell on any board.
+2. The cell you play determines where your opponent must go next.  
+   For example, if you play in the **top-left** cell of a board, your opponent must play in the **top-left** board.
+3. **Win a small board** and that square on the meta-board is claimed with your symbol. An overlay appears to show the board is locked.
+4. If the targeted board is **already claimed**, the next player may choose any available board.
+5. If a small board ends in a **draw**, its cells are reset so it can be replayed. The next move targets a different board if possible.
+6. **Win the game** by claiming three meta-board squares in a row (horizontally, vertically, or diagonally).
 
-## React Compiler
+## Rules summary
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Rule | Detail |
+|------|--------|
+| Starting player | X |
+| Board targeting | Play a cell → opponent must play in the board at that cell's position |
+| Claimed board | Show a semi-transparent overlay with the winner's mark; no further moves allowed |
+| Draw on a small board | Cells reset; next move goes to a different board if possible |
+| Free choice | If the targeted board is claimed/drawn, the player can choose any legal cell |
+| Meta-board win | Three claimed squares in a row wins the game |
 
-## Expanding the ESLint configuration
+## Project structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```
+src/
+├── main.jsx        Entry point – mounts the React tree
+├── index.css       Global reset and base styles (body, #root)
+├── App.jsx         Main game component (state, logic, render)
+├── App.css         All component styles with animations
+└── assets/         Vite boilerplate (removed in production)
+```
+
+## Development
+
+```bash
+npm install
+npm run dev       # starts Vite dev server (default port 5173)
+npm run build     # production build → dist/
+npm run preview   # preview the production build locally
+```
+
+## Design
+
+- **Dark theme** with a subtle radial gradient background.
+- **Blue (#4a8cff)** for X, **red (#ff5050)** for O.
+- Animations: pop-in on marks, overlay fade-in, pulse glow on the active board.
+- Responsive layout works on desktop and mobile.
+
+## Built with
+
+- [React](https://react.dev/) – UI library
+- [Vite](https://vite.dev/) – build tool and dev server

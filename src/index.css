@@ -1,3 +1,8 @@
+/* ══════════════════════════════════════════════════════════════════
+   Super Tic Tac Toe — Global reset & base styles
+   ══════════════════════════════════════════════════════════════════ */
+
+/* Remove default margins/padding and use border-box everywhere. */
 * {
   margin: 0;
   padding: 0;
@@ -12,10 +17,12 @@ body {
   min-height: 100vh;
   display: flex;
   justify-content: center;
-  color: #ffffff;
+  color: #e0e0e0;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: radial-gradient(ellipse at center, #1a1a2e 0%, #0d0d0d 70%);
 }
 
+/* The React root is a flex container so the app can centre itself. */
 #root {
   width: 100%;
   display: flex;

@@ -1,48 +1,35 @@
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+/* ══════════════════════════════════════════════════════════════════
+   Super Tic Tac Toe — Styles
+   ══════════════════════════════════════════════════════════════════ */
 
-html {
-  background: #0d0d0d;
-}
+/* ── Animations ────────────────────────────────────────── */
 
-body {
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  color: #e0e0e0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background: radial-gradient(ellipse at center, #1a1a2e 0%, #0d0d0d 70%);
-}
-
-#root {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-}
-
+/* Title / status fade-in on page load */
 @keyframes fadeIn {
   from { opacity: 0; transform: translateY(-8px); }
-  to { opacity: 1; transform: translateY(0); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
+/* Pop-in for X / O marks when placed on a cell */
 @keyframes popIn {
-  0% { transform: scale(0.5); opacity: 0; }
-  60% { transform: scale(1.15); }
+  0%   { transform: scale(0.5); opacity: 0; }
+  60%  { transform: scale(1.15); }
   100% { transform: scale(1); opacity: 1; }
 }
 
+/* Fade-in for winner overlays */
 @keyframes overlayFade {
   from { opacity: 0; }
-  to { opacity: 1; }
+  to   { opacity: 1; }
 }
 
+/* Subtle pulse on the active board's glow */
 @keyframes pulseGlow {
   0%, 100% { box-shadow: 0 0 8px rgba(59, 130, 246, 0.3); }
-  50% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.6); }
+  50%      { box-shadow: 0 0 20px rgba(59, 130, 246, 0.6); }
 }
+
+/* ── Layout ────────────────────────────────────────────── */
 
 .app {
   padding: 30px 20px;
@@ -65,6 +52,8 @@ h1 {
   animation: fadeIn 0.4s ease-out;
 }
 
+/* ── Status bar ────────────────────────────────────────── */
+
 .game-status {
   font-size: 1rem;
   padding: 10px 26px;
@@ -80,19 +69,11 @@ h1 {
   animation: fadeIn 0.4s ease-out;
 }
 
-.status-x {
-  color: #4a8cff;
-  font-weight: 700;
-}
+/* Coloured spans injected by formatMessage() */
+.status-x { color: #4a8cff; font-weight: 700; }
+.status-o { color: #ff5050; font-weight: 700; }
 
-.status-o {
-  color: #ff5050;
-  font-weight: 700;
-}
-
-.status-highlight {
-  color: #f0f0f0;
-}
+/* ── Meta-board (3×3 wrapper) ──────────────────────────── */
 
 .unified-board {
   display: grid;
@@ -104,8 +85,10 @@ h1 {
   border: 1px solid #2a2a3a;
   width: 100%;
   max-width: 660px;
-  aspect-ratio: 1;
+  aspect-ratio: 1;          /* Keeps the overall board square */
 }
+
+/* ── Small-board wrapper ───────────────────────────────── */
 
 .board-wrapper {
   position: relative;
@@ -116,13 +99,8 @@ h1 {
   transition: opacity 0.25s ease;
 }
 
-.board-wrapper.inactive {
-  opacity: 0.5;
-}
-
-.board-wrapper.inactive .board-label {
-  color: #555;
-}
+.board-wrapper.inactive { opacity: 0.5; }
+.board-wrapper.inactive .board-label { color: #555; }
 
 .board-label {
   font-size: 0.6rem;
@@ -134,9 +112,10 @@ h1 {
   transition: color 0.2s ease;
 }
 
-.board-wrapper.active .board-label {
-  color: #6b9fff;
-}
+/* Active board — glows blue */
+.board-wrapper.active .board-label { color: #6b9fff; }
+
+/* ── Small-board (3×3 grid) ────────────────────────────── */
 
 .board {
   display: grid;
@@ -146,7 +125,7 @@ h1 {
   background: #1a1a2a;
   border: 2px solid #2a2a40;
   border-radius: 8px;
-  flex: 1;
+  flex: 1;                  /* Fill remaining vertical space */
   position: relative;
   z-index: 1;
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
@@ -155,11 +134,12 @@ h1 {
 .board-wrapper.active .board {
   border-color: #3b82f6;
   box-shadow: 0 0 14px rgba(59, 130, 246, 0.35);
+  animation: pulseGlow 2s ease-in-out infinite;
 }
 
-.board.claimed {
-  border-color: #333;
-}
+.board.claimed { border-color: #333; }
+
+/* ── Cell ──────────────────────────────────────────────── */
 
 .cell {
   background: #222236;
@@ -174,7 +154,10 @@ h1 {
   border-radius: 4px;
   padding: 0;
   line-height: 1;
-  transition: background 0.12s ease, border-color 0.12s ease, transform 0.1s ease;
+  transition:
+    background 0.12s ease,
+    border-color 0.12s ease,
+    transform 0.1s ease;
   outline: none;
   -webkit-tap-highlight-color: transparent;
 }
@@ -185,13 +168,8 @@ h1 {
   transform: scale(1.06);
 }
 
-.cell:active:not(:disabled) {
-  transform: scale(0.95);
-}
-
-.cell:disabled {
-  cursor: default;
-}
+.cell:active:not(:disabled) { transform: scale(0.95); }
+.cell:disabled { cursor: default; }
 
 .cell.x-cell {
   color: #4a8cff;
@@ -203,6 +181,9 @@ h1 {
   animation: popIn 0.25s ease-out;
 }
 
+/* ── Winner overlay ────────────────────────────────────── */
+
+/* Absolutely positioned on top of the claimed board */
 .board-overlay {
   position: absolute;
   top: 0;
@@ -214,7 +195,7 @@ h1 {
   align-items: center;
   justify-content: center;
   border-radius: 8px;
-  pointer-events: none;
+  pointer-events: none;     /* Let clicks pass through to reset boards */
 }
 
 .winner-overlay {
@@ -242,13 +223,10 @@ h1 {
   animation: popIn 0.3s ease-out;
 }
 
-.x-winner {
-  color: #4a8cff;
-}
+.x-winner { color: #4a8cff; }
+.o-winner { color: #ff5050; }
 
-.o-winner {
-  color: #ff5050;
-}
+/* ── Reset button ──────────────────────────────────────── */
 
 .reset-button {
   background: transparent;
@@ -270,35 +248,15 @@ h1 {
   transform: translateY(-1px);
 }
 
-.reset-button:active {
-  transform: translateY(0);
-}
+.reset-button:active { transform: translateY(0); }
+
+/* ── Responsive ────────────────────────────────────────── */
 
 @media (max-width: 700px) {
-  .unified-board {
-    gap: 8px;
-    padding: 10px;
-    max-width: 100%;
-  }
-
-  .cell {
-    font-size: 1rem;
-  }
-
-  .winner-mark {
-    font-size: 2rem;
-  }
-
-  h1 {
-    font-size: 1.6rem;
-  }
-
-  .game-status {
-    font-size: 0.85rem;
-    padding: 8px 18px;
-  }
-
-  .app {
-    padding: 16px 10px;
-  }
+  .unified-board { gap: 8px; padding: 10px; max-width: 100%; }
+  .cell          { font-size: 1rem; }
+  .winner-mark   { font-size: 2rem; }
+  h1             { font-size: 1.6rem; }
+  .game-status   { font-size: 0.85rem; padding: 8px 18px; }
+  .app           { padding: 16px 10px; }
 }
