@@ -1,5 +1,7 @@
 # Super Tic Tac Toe
 
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)
+
 An expanded take on the classic game. Nine tic-tac-toe boards are arranged in a 3×3 meta-board; the position of each move determines which board the opponent must play in next.
 
 ## How to play
